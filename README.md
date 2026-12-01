@@ -45,3 +45,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Entity-component store, system scheduler, input adapter, render/physics adapters. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Start with deterministic 2D fixed-step game, explicit system dependency order and bounded component arrays; separate rendering and simulation.
+
+### Executable acceptance workload
+Run synthetic input trace, compare final world hash, test entity removal during update and collision boundaries.
+
+### Formal obligations
+Entity/component consistency, deterministic simulation and bounded resource usage. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Frame p99, entities/sec and allocations per tick. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
